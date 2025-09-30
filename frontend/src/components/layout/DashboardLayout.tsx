@@ -36,9 +36,8 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                             ? `calc(100% - ${drawerWidth}px)`
                             : "100%",
                     },
-                    ml: { sm: sidebarOpen ? `${drawerWidth}px` : 0 },
                     transition: (theme) =>
-                        theme.transitions.create(["margin", "width"], {
+                        theme.transitions.create(["width"], {
                             easing: theme.transitions.easing.sharp,
                             duration: theme.transitions.duration.leavingScreen,
                         }),

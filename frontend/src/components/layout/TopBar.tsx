@@ -62,13 +62,12 @@ export default function TopBar({ open, onToggleSidebar }: TopBarProps) {
             position="fixed"
             sx={{
                 width: { sm: open ? `calc(100% - ${drawerWidth}px)` : "100%" },
-                ml: { sm: open ? `${drawerWidth}px` : 0 },
                 backgroundColor: "white",
                 color: "text.primary",
                 boxShadow: "0 1px 3px rgba(0, 0, 0, 0.1)",
                 borderBottom: "1px solid #e2e8f0",
                 transition: (theme) =>
-                    theme.transitions.create(["margin", "width"], {
+                    theme.transitions.create(["width"], {
                         easing: theme.transitions.easing.sharp,
                         duration: theme.transitions.duration.leavingScreen,
                     }),
