@@ -100,13 +100,23 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
             anchor="left"
             open={open}
             sx={{
-                width: drawerWidth,
+                width: open ? drawerWidth : 0,
                 flexShrink: 0,
+                transition: (theme) =>
+                    theme.transitions.create("width", {
+                        easing: theme.transitions.easing.sharp,
+                        duration: theme.transitions.duration.leavingScreen,
+                    }),
                 "& .MuiDrawer-paper": {
                     width: drawerWidth,
                     boxSizing: "border-box",
                     backgroundColor: "#f8fafc",
                     borderRight: "1px solid #e2e8f0",
+                    transition: (theme) =>
+                        theme.transitions.create("transform", {
+                            easing: theme.transitions.easing.sharp,
+                            duration: theme.transitions.duration.leavingScreen,
+                        }),
                 },
             }}
         >
