@@ -9,13 +9,30 @@ use Carbon\Carbon;
 class Salida extends Model
 {
     use HasFactory;
-    protected $fillable = ['fecha_salida', 'cantidad_salida','numero_dau', 'farmaco_id', 'user_id'];
 
-    public function farmacos(){
+    protected $fillable = [
+        'fecha_salida',
+        'cantidad_salida',
+        'numero_dau',
+        'farmaco_id',
+        'user_id',
+        'stock_actual',
+        'observaciones'
+    ];
+
+    protected $casts = [
+        'fecha_salida' => 'datetime',
+        'cantidad_salida' => 'integer',
+        'stock_actual' => 'integer',
+    ];
+
+    public function farmacos()
+    {
         return $this->belongsToMany(Farmaco::class)->withTimestamps();
     }
 
-    public function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 }
