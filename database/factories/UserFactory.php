@@ -24,12 +24,43 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
+            'name' => fake()->firstName(),
+            'apellido_p' => fake()->lastName(),
             'email' => fake()->unique()->safeEmail(),
+            'rut' => fake()->unique()->numerify('########-#'),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
+    }
+
+    /**
+     * Create a test user with known credentials
+     */
+    public function testUser(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'name' => 'Usuario',
+            'apellido_p' => 'Prueba',
+            'email' => 'test@farm-u.com',
+            'rut' => '12345678-9',
+            'password' => Hash::make('password123'),
+        ]);
+    }
+
+    /**
+     * Create an admin user
+     */
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'name' => 'Admin',
+            'apellido_p' => 'Sistema',
+            'email' => 'admin@farm-u.com',
+            'rut' => '11111111-1',
+            'type' => 'admin',
+            'password' => Hash::make('admin123'),
+        ]);
     }
 
     /**
