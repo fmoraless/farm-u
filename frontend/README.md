@@ -4,22 +4,22 @@ Frontend moderno para el sistema de gestión farmacéutica Farm-U, construido co
 
 ## 🚀 Tecnologías
 
-- **Next.js 15** - Framework de React con App Router
-- **React 18** - Biblioteca de UI
-- **TypeScript** - Tipado estático
-- **Material-UI (MUI)** - Componentes de UI
-- **React Hook Form** - Manejo de formularios
-- **Zod** - Validación de esquemas
-- **TanStack Query** - Manejo de estado del servidor
-- **React Hot Toast** - Notificaciones
+-   **Next.js 15** - Framework de React con App Router
+-   **React 18** - Biblioteca de UI
+-   **TypeScript** - Tipado estático
+-   **Material-UI (MUI)** - Componentes de UI
+-   **React Hook Form** - Manejo de formularios
+-   **Zod** - Validación de esquemas
+-   **TanStack Query** - Manejo de estado del servidor
+-   **React Hot Toast** - Notificaciones
 
 ## 🛠️ Instalación y Configuración
 
 ### Prerrequisitos
 
-- Node.js 18+ 
-- npm o yarn
-- API Laravel corriendo en `http://localhost:8000`
+-   Node.js 18+
+-   npm o yarn
+-   API Laravel corriendo en `http://localhost:8000`
 
 ### Instalación
 
@@ -31,6 +31,7 @@ npm install
 ### Configuración
 
 1. Configura las variables de entorno en `.env.local`:
+
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:8000/api
 ```
@@ -71,70 +72,78 @@ src/
 
 El sistema utiliza JWT tokens para la autenticación:
 
-- Los tokens se almacenan en `localStorage`
-- Se incluyen automáticamente en las peticiones a la API
-- Redirección automática en caso de expiración
+-   Los tokens se almacenan en `localStorage`
+-   Se incluyen automáticamente en las peticiones a la API
+-   Redirección automática en caso de expiración
 
 ## 📱 Funcionalidades Implementadas
 
 ### ✅ Autenticación
-- Formulario de login con Material-UI
-- Validación con Zod y React Hook Form
-- Manejo de JWT tokens en localStorage
-- Protección de rutas automática
-- Manejo de errores y notificaciones
+
+-   Formulario de login con Material-UI
+-   Validación con Zod y React Hook Form
+-   Manejo de JWT tokens en localStorage
+-   Protección de rutas automática
+-   Manejo de errores y notificaciones
 
 ### ✅ Dashboard Principal
-- **Layout Moderno**: Sidebar colapsible + TopBar responsivo
-- **Navegación**: Menú lateral con submódulos de Inventario
-- **Buscador Global**: En la barra superior
-- **Notificaciones**: Badge con contador de alertas
-- **Perfil de Usuario**: Menú desplegable con opciones
+
+-   **Layout Moderno**: Sidebar colapsible + TopBar responsivo
+-   **Navegación**: Menú lateral con submódulos de Inventario
+-   **Buscador Global**: En la barra superior
+-   **Notificaciones**: Badge con contador de alertas
+-   **Perfil de Usuario**: Menú desplegable con opciones
 
 ### ✅ Sidebar de Navegación
-- **Home**: Dashboard principal
-- **Inventario** (expandible):
-  - Fármacos
-  - Categorías  
-  - Movimientos
-  - Alertas de Stock
-- **Reportes**: Módulo de reportes
-- **Configuración**: Ajustes del sistema
+
+-   **Home**: Dashboard principal
+-   **Inventario** (expandible):
+    -   Fármacos
+    -   Categorías
+    -   Movimientos
+    -   Alertas de Stock
+-   **Reportes**: Módulo de reportes
+-   **Configuración**: Ajustes del sistema
 
 ### ✅ Indicadores (Cards)
-- Total de Fármacos
-- Almacenes Activos
-- Alertas de Stock
-- Movimientos del Día
-- Valor del Inventario
+
+-   Total de Fármacos
+-   Almacenes Activos
+-   Alertas de Stock
+-   Movimientos del Día
+-   Valor del Inventario
 
 ### ✅ Gestión de Almacenes
-- **Cards Informativos** para cada tipo:
-  - 🏥 Botiquín Principal
-  - 🚑 Carro de Urgencias
-  - 💼 Maletín de Emergencias
-- **Indicadores Visuales**:
-  - Cantidad de fármacos
-  - Stock físico vs máximo
-  - Barra de progreso de capacidad
-  - Botón de "Más información"
+
+-   **Cards Informativos** para cada tipo:
+    -   🏥 Botiquín Principal
+    -   🚑 Carro de Urgencias
+    -   💼 Maletín de Emergencias
+-   **Indicadores Visuales**:
+    -   Cantidad de fármacos
+    -   Stock físico vs máximo
+    -   Barra de progreso de capacidad
+    -   Botón de "Más información"
 
 ### ✅ Tabla de Fármacos (Material React Table)
-- **Columnas**: Código, Nombre, Categoría, Área, Stock (Actual/Min/Max), Cantidad a Reponer, Precio
-- **Funcionalidades**:
-  - Búsqueda global
-  - Filtros por columna
-  - Ordenamiento
-  - Paginación
-  - Alertas visuales para stock bajo
-  - Acciones por fila (Ver/Editar)
+
+-   **Columnas**: Código, Nombre, Categoría, Área, Stock (Actual/Min/Max), Cantidad a Reponer, Precio
+-   **Funcionalidades**:
+    -   Búsqueda global
+    -   Filtros por columna
+    -   Ordenamiento
+    -   Paginación
+    -   Alertas visuales para stock bajo
+    -   Acciones por fila (Ver/Editar)
 
 ### ✅ Almacenamiento de Token
+
 El token JWT se almacena en `localStorage` con las siguientes características:
-- **Clave**: `auth_token`
-- **Inclusión automática**: En todas las peticiones API via interceptor
-- **Limpieza automática**: Al cerrar sesión o expirar
-- **Persistencia**: Mantiene la sesión entre reinicios del browser
+
+-   **Clave**: `auth_token`
+-   **Inclusión automática**: En todas las peticiones API via interceptor
+-   **Limpieza automática**: Al cerrar sesión o expirar
+-   **Persistencia**: Mantiene la sesión entre reinicios del browser
 
 ## 🔧 Scripts Disponibles
 

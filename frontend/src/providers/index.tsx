@@ -1,19 +1,17 @@
-'use client';
+"use client";
 
-import { ReactNode } from 'react';
-import ThemeProvider from './ThemeProvider';
-import QueryProvider from './QueryProvider';
+import { ReactNode } from "react";
+import ThemeProvider from "./ThemeProvider";
+import QueryProvider from "./QueryProvider";
 
 interface ProvidersProps {
-  children: ReactNode;
+    children: ReactNode;
 }
 
 export default function Providers({ children }: ProvidersProps) {
-  return (
-    <QueryProvider>
-      <ThemeProvider>
-        {children}
-      </ThemeProvider>
-    </QueryProvider>
-  );
+    return (
+        <QueryProvider>
+            <ThemeProvider>{children}</ThemeProvider>
+        </QueryProvider>
+    );
 }
