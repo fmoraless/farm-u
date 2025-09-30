@@ -2,22 +2,159 @@
 
 import {
   Box,
-  Container,
   Typography,
-  Paper,
-  Button,
-  AppBar,
-  Toolbar,
-  IconButton,
+  Card,
+  CardContent,
 } from '@mui/material';
-import { Logout, LocalPharmacy } from '@mui/icons-material';
-import { useAuth, useLogout } from '@/hooks/useAuth';
+import {
+  TrendingUp,
+  Inventory,
+  Warning,
+  LocalPharmacy,
+  AttachMoney,
+} from '@mui/icons-material';
+import { useAuth } from '@/hooks/useAuth';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
+import DashboardLayout from '@/components/layout/DashboardLayout';
+import AlmacenCard from '@/components/dashboard/AlmacenCard';
+import FarmacosTable from '@/components/dashboard/FarmacosTable';
+import { Almacen, FarmacoResumen } from '@/types/dashboard';
+
+// Datos de ejemplo - en producción vendrían de la API
+const almacenesData: Almacen[] = [
+  {
+    id: 1,
+    nombre: 'Botiquín Principal',
+    tipo: 'botiquin',
+    total_farmacos: 156,
+    stock_maximo: 200,
+    stock_fisico: 187,
+    ubicacion: 'Planta Baja - Ala Este',
+  },
+  {
+    id: 2,
+    nombre: 'Carro Urgencias UCI',
+    tipo: 'carro_urgencias',
+    total_farmacos: 89,
+    stock_maximo: 100,
+    stock_fisico: 92,
+    ubicacion: 'UCI - Sala 1',
+  },
+  {
+    id: 3,
+    nombre: 'Maletín Emergencias',
+    tipo: 'maletin_urgencias',
+    total_farmacos: 45,
+    stock_maximo: 50,
+    stock_fisico: 38,
+    ubicacion: 'Móvil',
+  },
+];
+
+const farmacosData: FarmacoResumen[] = [
+  {
+    id: 1,
+    nombre: 'Paracetamol 500mg',
+    codigo: 'PAR-500',
+    categoria: 'Analgésicos',
+    stock_actual: 25,
+    stock_minimo: 50,
+    stock_maximo: 200,
+    area: 'Botiquín Principal',
+    cantidad_reponer: 25,
+    precio_unitario: 0.15,
+  },
+  {
+    id: 2,
+    nombre: 'Ibuprofeno 400mg',
+    codigo: 'IBU-400',
+    categoria: 'Antiinflamatorios',
+    stock_actual: 80,
+    stock_minimo: 30,
+    stock_maximo: 150,
+    area: 'Botiquín Principal',
+    cantidad_reponer: 0,
+    precio_unitario: 0.25,
+  },
+  {
+    id: 3,
+    nombre: 'Amoxicilina 500mg',
+    codigo: 'AMO-500',
+    categoria: 'Antibióticos',
+    stock_actual: 15,
+    stock_minimo: 25,
+    stock_maximo: 100,
+    area: 'Carro Urgencias UCI',
+    cantidad_reponer: 10,
+    precio_unitario: 0.85,
+  },
+  {
+    id: 4,
+    nombre: 'Suero Fisiológico 250ml',
+    codigo: 'SUE-250',
+    categoria: 'Soluciones',
+    stock_actual: 45,
+    stock_minimo: 20,
+    stock_maximo: 80,
+    area: 'Maletín Emergencias',
+    cantidad_reponer: 0,
+    precio_unitario: 2.50,
+  },
+  {
+    id: 5,
+    nombre: 'Insulina Rápida',
+    codigo: 'INS-RAP',
+    categoria: 'Hormonas',
+    stock_actual: 8,
+    stock_minimo: 15,
+    stock_maximo: 40,
+    area: 'Botiquín Principal',
+    cantidad_reponer: 7,
+    precio_unitario: 25.00,
+  },
+];
+
+const statsData = [
+  {
+    title: 'Total Fármacos',
+    value: '290',
+    icon: LocalPharmacy,
+    color: 'primary.main',
+    change: '+5.2%',
+  },
+  {
+    title: 'Almacenes Activos',
+    value: '3',
+    icon: Inventory,
+    color: 'success.main',
+    change: '+0%',
+  },
+  {
+    title: 'Alertas de Stock',
+    value: '12',
+    icon: Warning,
+    color: 'warning.main',
+    change: '+2',
+  },
+  {
+    title: 'Movimientos Hoy',
+    value: '47',
+    icon: TrendingUp,
+    color: 'info.main',
+    change: '+18.1%',
+  },
+  {
+    title: 'Valor Inventario',
+    value: '$8,450',
+    icon: AttachMoney,
+    color: 'secondary.main',
+    change: '+3.2%',
+  },
+];
 
 export default function DashboardPage() {
   const { user, isLoading, isAuthenticated } = useAuth();
-  const logout = useLogout();
   const router = useRouter();
 
   useEffect(() => {
@@ -42,75 +179,98 @@ export default function DashboardPage() {
   }
 
   if (!isAuthenticated) {
-    return null; // Will redirect to login
+    return null;
   }
 
-  const handleLogout = () => {
-    logout.mutate();
-  };
-
   return (
-    <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="static">
-        <Toolbar>
-          <LocalPharmacy sx={{ mr: 2 }} />
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-            Farm-U Dashboard
+    <DashboardLayout>
+      <Box>
+        {/* Header */}
+        <Box sx={{ mb: 4 }}>
+          <Typography variant="h4" fontWeight="bold" gutterBottom>
+            Bienvenido, {user?.name}
           </Typography>
-          <Typography variant="body1" sx={{ mr: 2 }}>
-            Hola, {user?.name}
+          <Typography variant="body1" color="text.secondary">
+            Panel de control - Sistema de Gestión Farmacéutica
           </Typography>
-          <IconButton
-            size="large"
-            edge="end"
-            color="inherit"
-            onClick={handleLogout}
-            disabled={logout.isPending}
-          >
-            <Logout />
-          </IconButton>
-        </Toolbar>
-      </AppBar>
+        </Box>
 
-      <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
-        <Paper
-          sx={{
-            p: 4,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            textAlign: 'center',
+        {/* Stats Cards */}
+        <Box 
+          sx={{ 
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gap: 3,
+            mb: 4,
           }}
         >
-          <Typography variant="h4" component="h1" gutterBottom>
-            Bienvenido al Sistema Farm-U
+          {statsData.map((stat, index) => (
+            <Card
+              key={index}
+              sx={{
+                height: '100%',
+                transition: 'transform 0.2s',
+                '&:hover': { transform: 'translateY(-2px)' },
+              }}
+            >
+              <CardContent sx={{ p: 3 }}>
+                <Box
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    mb: 2,
+                  }}
+                >
+                  <stat.icon sx={{ color: stat.color, fontSize: 32 }} />
+                  <Typography
+                    variant="caption"
+                    color="success.main"
+                    fontWeight="medium"
+                  >
+                    {stat.change}
+                  </Typography>
+                </Box>
+                <Typography variant="h4" fontWeight="bold" gutterBottom>
+                  {stat.value}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {stat.title}
+                </Typography>
+              </CardContent>
+            </Card>
+          ))}
+        </Box>
+
+        {/* Almacenes Section */}
+        <Box sx={{ mb: 4 }}>
+          <Typography variant="h5" fontWeight="bold" gutterBottom>
+            Almacenes
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+            Estado actual de los almacenes y control de inventario
           </Typography>
           
-          <Typography variant="h6" color="text.secondary" paragraph>
-            Sistema de Gestión Farmacéutica
-          </Typography>
-
-          <Typography variant="body1" paragraph>
-            ¡Hola {user?.name}! Has iniciado sesión exitosamente.
-          </Typography>
-
-          <Typography variant="body2" color="text.secondary">
-            Esta es una versión inicial del dashboard. Aquí se implementarán
-            las funcionalidades principales del sistema de gestión farmacéutica.
-          </Typography>
-
-          <Box sx={{ mt: 3 }}>
-            <Button
-              variant="outlined"
-              color="primary"
-              onClick={handleLogout}
-              disabled={logout.isPending}
-            >
-              {logout.isPending ? 'Cerrando sesión...' : 'Cerrar Sesión'}
-            </Button>
+          <Box 
+            sx={{ 
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gap: 3,
+            }}
+          >
+            {almacenesData.map((almacen) => (
+              <Box key={almacen.id}>
+                <AlmacenCard almacen={almacen} />
+              </Box>
+            ))}
           </Box>
-        </Paper>
-      </Container>
-    </Box>
+        </Box>
+
+        {/* Farmacos Table */}
+        <Box>
+          <FarmacosTable data={farmacosData} />
+        </Box>
+      </Box>
+    </DashboardLayout>
   );
 }

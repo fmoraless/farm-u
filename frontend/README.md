@@ -77,17 +77,64 @@ El sistema utiliza JWT tokens para la autenticación:
 
 ## 📱 Funcionalidades Implementadas
 
-### ✅ Login
-- Formulario de inicio de sesión con Material-UI
+### ✅ Autenticación
+- Formulario de login con Material-UI
 - Validación con Zod y React Hook Form
+- Manejo de JWT tokens en localStorage
+- Protección de rutas automática
 - Manejo de errores y notificaciones
-- Redirección automática post-login
 
-### 🚧 En Desarrollo
-- Dashboard principal
-- Gestión de fármacos
-- Gestión de pedidos
-- Gestión de salidas
+### ✅ Dashboard Principal
+- **Layout Moderno**: Sidebar colapsible + TopBar responsivo
+- **Navegación**: Menú lateral con submódulos de Inventario
+- **Buscador Global**: En la barra superior
+- **Notificaciones**: Badge con contador de alertas
+- **Perfil de Usuario**: Menú desplegable con opciones
+
+### ✅ Sidebar de Navegación
+- **Home**: Dashboard principal
+- **Inventario** (expandible):
+  - Fármacos
+  - Categorías  
+  - Movimientos
+  - Alertas de Stock
+- **Reportes**: Módulo de reportes
+- **Configuración**: Ajustes del sistema
+
+### ✅ Indicadores (Cards)
+- Total de Fármacos
+- Almacenes Activos
+- Alertas de Stock
+- Movimientos del Día
+- Valor del Inventario
+
+### ✅ Gestión de Almacenes
+- **Cards Informativos** para cada tipo:
+  - 🏥 Botiquín Principal
+  - 🚑 Carro de Urgencias
+  - 💼 Maletín de Emergencias
+- **Indicadores Visuales**:
+  - Cantidad de fármacos
+  - Stock físico vs máximo
+  - Barra de progreso de capacidad
+  - Botón de "Más información"
+
+### ✅ Tabla de Fármacos (Material React Table)
+- **Columnas**: Código, Nombre, Categoría, Área, Stock (Actual/Min/Max), Cantidad a Reponer, Precio
+- **Funcionalidades**:
+  - Búsqueda global
+  - Filtros por columna
+  - Ordenamiento
+  - Paginación
+  - Alertas visuales para stock bajo
+  - Acciones por fila (Ver/Editar)
+
+### ✅ Almacenamiento de Token
+El token JWT se almacena en `localStorage` con las siguientes características:
+- **Clave**: `auth_token`
+- **Inclusión automática**: En todas las peticiones API via interceptor
+- **Limpieza automática**: Al cerrar sesión o expirar
+- **Persistencia**: Mantiene la sesión entre reinicios del browser
 
 ## 🔧 Scripts Disponibles
 
