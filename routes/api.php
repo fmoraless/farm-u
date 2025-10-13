@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\FarmacoController;
 use App\Http\Controllers\Api\AreaController;
 use App\Http\Controllers\Api\SalidaController;
 use App\Http\Controllers\Api\ApiDocumentationController;
+use App\Http\Controllers\Api\DashboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -40,6 +41,10 @@ Route::middleware('auth:sanctum')->group(function () {
             'data' => $request->user()
         ]);
     });
+
+    // Dashboard routes
+    Route::get('/dashboard', [DashboardController::class, 'index']);
+    Route::get('/dashboard/statistics', [DashboardController::class, 'statistics']);
 
     // Farmacos routes
     Route::apiResource('farmacos', FarmacoController::class);

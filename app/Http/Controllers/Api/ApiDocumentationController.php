@@ -46,6 +46,10 @@ class ApiDocumentationController extends Controller
                     'GET /salidas/user/me' => 'Obtener salidas del usuario autenticado',
                     'GET /salidas/date-range' => 'Obtener salidas por rango de fechas',
                 ],
+                'dashboard' => [
+                    'GET /dashboard' => 'Obtener datos completos del dashboard (fármacos por área, stock bajo, estadísticas)',
+                    'GET /dashboard/statistics' => 'Obtener solo estadísticas resumidas del dashboard',
+                ],
             ],
             'authentication' => [
                 'type' => 'Bearer Token',
